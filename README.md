@@ -8,11 +8,34 @@ Jin Li<sup>1,\*</sup>, Yijun Shen<sup>4,\*</sup>, Mingxi Huang<sup>1</sup>, Boya
 
 <sup>\*</sup>Equal contribution. <sup>†</sup>Corresponding authors. <sup>‡</sup>Project leader.
 
-This repository accompanies *From Continuation to Consequences: Learning Action Dynamics in JEPA World Models*. We vary the actions executed during data collection and use inverse dynamics as an auxiliary objective when training LeWM. Closed-loop excitation is the default way to generate this variation. The package includes simulated collection, training, planning, analysis code, and the frozen evaluation pairs. You supply or generate the rollout datasets and model weights.
+<p>
+  <a href="https://jinnnn.dev/continuation-to-consequences/">Project page</a> ·
+  <a href="https://huggingface.co/lj24/continuation-to-consequences">Model weights</a> ·
+  Paper (coming soon)
+</p>
 
-## Quick start
+![Action excitation helps world models learn consequences and makes inverse dynamics effective.](assets/teaser.png)
 
-Use Python 3.11 on Linux with an NVIDIA GPU. Set `CUDA_VISIBLE_DEVICES` and `MUJOCO_EGL_DEVICE_ID` to the physical GPU index. After installation, the small example below collects RGB observations, trains for one batch and prints an evaluation result. Run it from the repository root with a fresh output directory.
+JEPA world models are often trained on expert demonstrations, where the action is almost determined by the state. They learn how a demonstration continues, not what different actions would cause, and often fail when the goal changes. We add two things to LeWM and leave its model and planner unchanged at test time:
+
+- **Action excitation** adds noise to the expert's commands during data collection and records the actions that are actually executed.
+- **Inverse dynamics (IDM)** predicts the executed action from two consecutive embeddings during training, then is discarded.
+
+## Results
+
+Planning success (%) averaged over seven simulated Meta-World tasks and five training seeds. Base goals lie along expert trajectories. Shifted goals ask for something the expert never demonstrated, such as closing a drawer that it only opens.
+
+| Training | Shifted goals | Base goals |
+| --- | ---: | ---: |
+| Random actions (no model) | 21.2 | 8.3 |
+| Expert demos | 23.9 | 42.4 |
+| Expert demos + IDM | 23.6 | 43.5 |
+| Action excitation | 45.4 | 60.6 |
+| **Action excitation + IDM** | **71.9** | **84.2** |
+
+## Installation
+
+Use Python 3.11 on Linux with an NVIDIA GPU.
 
 ```bash
 git clone https://github.com/lijin686686/continuation-to-consequences.git
@@ -22,7 +45,33 @@ source .venv/bin/activate
 python -m pip install .
 PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests
 action-dynamics --help
+```
 
+## Evaluate the released weights
+
+We release the 140 LeWM models behind the main results table: seven tasks, four training settings and five seeds. This example downloads one model and runs 50 evaluation pairs. It needs no dataset. Set `CUDA_VISIBLE_DEVICES` and `MUJOCO_EGL_DEVICE_ID` to the physical GPU index.
+
+```bash
+hf download lj24/continuation-to-consequences \
+  --include "drawer/excitation-idm/seed_3072/*" --include "scalers/drawer/*" \
+  --local-dir weights
+
+export MUJOCO_GL=egl CUDA_VISIBLE_DEVICES=0 MUJOCO_EGL_DEVICE_ID=0
+action-dynamics evaluate drawer \
+  weights/drawer/excitation-idm/seed_3072/weights.pt \
+  weights/scalers/drawer/excitation.json \
+  weights/scalers/drawer/excitation.json \
+  panels/drawer/object-reverse.npz \
+  drawer.jsonl --first 50
+```
+
+Each line of `drawer.jsonl` is one rollout with its `success` flag. Remove `--first 50` to run all 300 pairs. The first scaler belongs to the model: use `expert.json` for `expert` and `expert-idm`. The second sets the planner's action proposal and is `excitation.json` for every model in the main table. Success counts can change slightly between GPUs.
+
+## Run the full pipeline on a small example
+
+This collects RGB observations, trains for one batch and evaluates the result. It checks the pipeline only. Run it from the repository root with a fresh output directory.
+
+```bash
 export MUJOCO_GL=egl
 export CUDA_VISIBLE_DEVICES=0 MUJOCO_EGL_DEVICE_ID=0
 mkdir -p work/smoke
@@ -38,20 +87,9 @@ action-dynamics evaluate push work/smoke/model/weights_epoch_1.pt \
 cat work/smoke/result.jsonl
 ```
 
-The example checks the pipeline. Reference training uses the full configuration. For state-only collection without a display, set `MUJOCO_GL=disable` and add `--states-only`. macOS RGB collection uses `MUJOCO_GL=glfw` with a display.
+For state-only collection without a display, set `MUJOCO_GL=disable` and add `--states-only`. macOS RGB collection uses `MUJOCO_GL=glfw` with a display.
 
-## Repository structure
-
-| Path | Contents |
-| --- | --- |
-| `configs/` | Collection, training, planning and summary configurations |
-| `panels/` | Frozen start and goal states, target coordinates and row indices by task and split |
-| `src/action_dynamics/` | Simulator, LeWM and IDM, CEM and alternative optimizers, statistics and diagnostics |
-| `baselines/` | Adapter setup for upstream PLDM, DreamerV3, INTACT, LeWAM, DINO-WM and the simulator-state model |
-| `tests/` | CPU tests for the numerical components |
-| `NOTICE` | Dependency and baseline credits |
-
-## Training and evaluation
+## Train from scratch
 
 ```bash
 action-dynamics run push configs/main.json work/main --seed 3072 --panels panels
@@ -63,55 +101,25 @@ A training seed sets the data split and order. As in upstream LeWM, model initia
 
 Evaluation renders goal states from the supplied panels in the simulator. To use goal pixels from a matching dataset, add `--test TEST.h5`. Rendering can shift a pixel channel by one intensity level and can change individual rollout outcomes. To create different panels, collect held-out expert rollouts for each split and run `pairs` on each dataset.
 
-## Collection controls
+## Repository structure
 
-```bash
-action-dynamics collect push ou work/push/ou.h5
-action-dynamics mix work/push/ou-mix.h5 work/push/expert.h5:0:1500 work/push/ou.h5:0:1500
-action-dynamics collect push shuffled work/push/shuffled.h5 --replay work/push/excitation.h5
-action-dynamics mix work/push/dart.h5 work/push/excitation.h5:0:3000 --dart
-action-dynamics collect push excitation work/push/excitation-low.h5 --dose low
-action-dynamics dose work/push/excitation-low.h5
-action-dynamics collect-forks push work/push/expert.h5 work/push/expert.json work/push/forks
-```
-
-OU-mix joins expert and open-loop Ornstein-Uhlenbeck episodes. Shuffled replay permutes the executed action blocks and replays them open loop. DART keeps the excited rollout states and relabels the actions with the expert commands evaluated at those states. The mixed and relabeled HDF5 files reference the source pixels. Keep the source files available. Use `scaler DATASET OUTPUT` for every prepared dataset. The model scaler and the physical proposal scaler can be different.
-
-Reset-based forking restores individual expert states and executes the nominal and perturbed action blocks from each state. Prepare both training datasets and their scalers, and put the branch outputs in the `forks` subdirectory of the data directory for `configs/forking.json`.
-
-Use `compare TASK CONFIG DATA OUTPUT --seed SEED` after preparing the datasets. The config names the HDF5 datasets, scalers and arm settings. Put those files and the split-named pair files in `DATA`. If split-named test HDF5 files are present, `compare` uses their goal pixels. Results use `TASK/SEED/ARM/SPLIT.jsonl` within the run's `results/` directory. Summary configs specify this layout and label each contrast. Inspect a config's `inputs` when combining results from different runs.
-
-## Paper outputs
-
-Use `action-dynamics` before each command. `RESULTS` is the root of the evaluation outputs, and `OUT` is the summary file. Tables use paired two-level bootstrap intervals unless specified otherwise.
-
-| Paper output | Command or workflow |
+| Path | Contents |
 | --- | --- |
-| Main planning results, intervals and split breakdown | `run`, then `summarize RESULTS OUT`. To include random actions, use `random TASK SPLIT PAIRS OUTPUT --seed SEED` and save as the `random` arm. Select each Bin-pick cohort with `summarize --tasks bin-pick --seeds ...`. |
-| Planner and architecture comparisons and intervals | `optimize TASK OPTIMIZER CHECKPOINT MODEL_SCALER PROPOSAL_SCALER PAIRS OUTPUT`, then `summarize-optimizers RESULTS OUT`. The SMWM objective uses `train --sigreg-weight 0`. The [baseline commands](baselines/README.md) cover the other architectures. |
-| PLDM splits | Use `baseline-evaluate` on each split after fitting the two data sources with and without native IDM. Then pass the results to `summarize` with the PLDM arms named like the main arms. |
-| DART and expert labels | `compare TASK configs/dart.json DATA WORK`, then `summarize-comparison configs/summary-dart.json RESULTS OUT`. Put the expert results under `RESULTS/reference/`. For the wide-proposal comparison, run with `--proposal excitation` and a separate result directory. |
-| Collection controls and trade-off plot | `compare` with `ou-mix.json` or `shuffled.json`, followed by `summarize-comparison` with the corresponding `summary-collection-*.json` config. Use `plot-collection FIGURE LABEL=CSV ...` for the trade-off. Use `summary-ou-mix.json` for Pick-place and Bin-pick. For reset-based forking, use `collect-forks`, `compare` with `forking.json`, and `summarize-comparison` with `summary-forking.json`. |
-| Noise and realized excitation | `dose DATASET`. Per-task collection scales are packaged with the code. |
-| Success versus dose | `compare` with each `dose-*.json` config, then `summarize-comparison configs/summary-dose.json RESULTS OUT`. Generate the zero-dose series with `summary-zero-dose.json` on the main experiment results. Use `dose` to obtain the horizontal values, then `plot-comparison FIGURE TASK@DOSE=CSV ... --metric excitation --metric joint --xlabel 'Realized dose' --shade-idm`. |
-| Fixed starts | `fixed-start TASK EXPERT_H5 EXCITATION_H5 OUTPUT_DIR`, then `compare` with `fixed-start.json` and `summarize-comparison` with `summary-fixed-start.json`. |
-| Frozen encoders | `freeze-encoder CHECKPOINT EXCITATION_H5 OUTPUT`, then `evaluate` and `summarize-comparison` with `summary-frozen-encoder.json`. |
-| SIGReg crossed with IDM | `compare` with `sigreg-idm.json`, then `summarize-comparison` with `summary-sigreg-idm.json`. |
-| SIGReg weight | `compare` with `sigreg-weight.json`, then `summarize-comparison` with `summary-sigreg-weight.json`. |
-| Three-step IDM | `compare` with `three-step-idm.json`, then `summarize-comparison` with `summary-three-step-idm.json`. |
-| Replanning schedules | `compare` with `replan-every-block.json` and `replan-long-horizon.json`, then `summarize-comparison` with `summary-replan.json` with both schedules under the configured result subdirectories. |
-| Expert-scaled proposal | `compare` with `expert-proposal.json`, then `summarize-comparison` with `summary-expert-proposal.json`. |
-| Doubled expert data | Collect the second expert tranche with `--seed 1003000`, combine the episodes with `mix`, and run `compare` and `summarize-comparison` with the doubled-expert configs. |
-| Alternative auxiliary objectives | `compare` with `auxiliary-objectives.json`, then `summarize-comparison` with `summary-auxiliary-objectives.json` and `plot-auxiliary SUMMARY FIGURE`. |
-| Frozen representation probes | `probe TASK CHECKPOINT TEST_DIR OUT` for each checkpoint, then `summarize-probes RESULTS OUT`. Name probe outputs `SEED/ARM.json`. |
-| Action response and candidate ranking | `counterfactual-pool TASK PAIR_DIR TEST_DIR EXPERT_SCALER EXCITATION_SCALER OUT`, then `counterfactual-score CHECKPOINT SCALER POOL OUT`. Put scores in `TASK/SEED/ARM.npz` for `summarize-responses RESULTS OUT` and `plot-responses SUMMARY FIGURE`. |
-| Case trajectories | `case-rollout TASK CHECKPOINT SCALER PROPOSAL PAIRS DIRECTORY --pair INDEX`, then `plot-case FIGURE ARM=TRAJECTORY ...`. |
-| Conditional action variation | `conditional-variance TASK SOURCE DATASET EXPERT_H5 EXPERT_SCALER OUTPUT`. For the excitation row in the appendix, add `--integrate-noise`. |
-| Fixed-update data budgets | `compare` with `budget-750.json` or `budget-1500.json`, then `summarize-comparison configs/summary-budget.json RESULTS OUT`. Supply the full expert and excitation datasets. The loader selects the configured episode prefix and holds the number of optimizer updates fixed. |
+| `configs/` | Collection, training, planning and summary configurations |
+| `panels/` | Frozen start and goal states, target coordinates and row indices by task and split |
+| `src/action_dynamics/` | Simulator, LeWM and IDM, CEM and alternative optimizers, statistics and diagnostics |
+| `baselines/` | Adapter setup for upstream PLDM, DreamerV3, INTACT, LeWAM, DINO-WM and the simulator-state model |
+| `docs/` | How to collect the control datasets and reproduce each paper output |
+| `tests/` | CPU tests for the numerical components |
+| `NOTICE` | Dependency and baseline credits |
 
-For a configured checkpoint reuse experiment, put the source checkpoints under `DATA/checkpoints/TASK/SEED/ARM/`. Use the corresponding model scaler and requested proposal in `DATA`. The paper's diagrams require no simulation code.
+## Reproduce the paper
+
+[docs/reproduce.md](docs/reproduce.md) lists the command for each table and figure, and explains how to collect the control datasets (OU-mix, shuffled replay, DART labels and reset-based forking).
 
 ## Compute and limitations
+
+All tasks are simulated and short (50 planning steps), and data collection needs an expert that can be queried at every step.
 
 Use a single GPU per reference arm. A full Bin-pick training arm took about 7.3 hours on an L40S. The two full Window RGB training sets used about 20 GiB each. Allow space for intermediate shards, the merged dataset and checkpoints. Full comparisons require training all configured seeds and keeping each seed's evaluation outputs for the bootstrap.
 
