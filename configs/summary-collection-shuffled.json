@@ -1,0 +1,35 @@
+{
+  "tasks": [
+    "push",
+    "drawer",
+    "window"
+  ],
+  "inputs": {
+    "shuffled-idm": {},
+    "excitation-idm": {}
+  },
+  "metrics": {
+    "relative-to-joint": {
+      "shuffled-idm": 1,
+      "excitation-idm": -1
+    }
+  },
+  "splits": [
+    "base",
+    "shifted"
+  ],
+  "bootstrap_seed": 7075,
+  "task_bootstrap": {
+    "push": {
+      "draw_order": "ordered-pooled",
+      "preceding_contrasts": 1
+    },
+    "drawer": {
+      "draw_order": "joint"
+    },
+    "window": {
+      "draw_order": "pooled-shift-interleaved",
+      "bootstrap_seed": 0
+    }
+  }
+}

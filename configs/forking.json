@@ -1,0 +1,8 @@
+{
+  "tasks": ["push", "drawer"],
+  "proposal": "excitation",
+  "arms": {
+    "forking": {"dataset": "expert", "idm_weight": 0, "forks": "forks"},
+    "excitation": {"dataset": "excitation", "idm_weight": 0}
+  }
+}

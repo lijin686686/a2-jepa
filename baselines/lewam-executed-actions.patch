@@ -1,0 +1,108 @@
+--- a/scripts/train_lewam.py
++++ b/scripts/train_lewam.py
+@@ -37,2 +37,73 @@
+ torch.backends.cudnn.benchmark = True
++
++
++def _read_col(spec: str) -> torch.Tensor:
++    import h5py
++    import hdf5plugin  # noqa: F401
++    path, key = spec.rsplit(":", 1)
++    with h5py.File(path, "r") as f:
++        return torch.from_numpy(np.asarray(f[key][:]))
++
++
++def read_actions_dual(dyn_spec: str, label_spec: str):
++    """read_actions with the stats of the dynamics column applied to both columns."""
++    raw = _read_col(dyn_spec)
++    lab = _read_col(label_spec)
++    assert raw.shape == lab.shape, (raw.shape, lab.shape)
++    no_nan = raw[~torch.isnan(raw).any(dim=1)]
++    mean, std = no_nan.mean(0), no_nan.std(0)
++    std[std == 0] = 1.0
++    mean, std = mean.tolist(), std.tolist()
++    dyn = (raw.float() - torch.tensor(mean)) / torch.tensor(std)
++    label = (lab.float() - torch.tensor(mean)) / torch.tensor(std)
++    return label.half(), dyn.half(), (mean, std)
++
++
++class DualTrajectoryDataset(TrajectoryDataset):
++    """TrajectoryDataset (policy targets from the label column) + the dynamics column's clean-action chunk."""
++
++    def __init__(self, *args, dyn_actions: torch.Tensor, n_clean: int, **kwargs):
++        super().__init__(*args, **kwargs)
++        self.dyn_actions, self.n_clean = dyn_actions, n_clean
++
++    def __getitem__(self, idx: int):
++        out = super().__getitem__(idx)
++        start_idx = int(self.possible_starts[idx])
++        frame_start = int(self.frame_starts[start_idx])
++        n_valid = min(self.n_clean, int(self.frames_to_terminal[start_idx]))
++        clean = torch.zeros((self.n_clean, self.dyn_actions.shape[1]), dtype=torch.float32)
++        clean[:n_valid] = self.dyn_actions[frame_start:frame_start + n_valid].float()
++        return (*out, clean)
++
++
++def loss_dual(self, z_history, history_pad, action_target, action_valid, state_target, state_valid, z_goal=None,
++              h_norm=None, goal_keep=None, clean_actions=None):
++    """LeWAM.loss verbatim except that the clean actions given to the dynamics are passed in."""
++    B = z_history.shape[0]
++    device = z_history.device
++    if self.action_head == "flow":
++        tau_a = self._sample_flow_time(B, self.flow_alpha_act, device)
++        action_noise = torch.randn_like(action_target)
++        noisy_actions = torch.lerp(action_noise, action_target, tau_a[:, None, None].to(action_target.dtype))
++    else:
++        tau_a = action_noise = noisy_actions = None
++    if self.state_head == "flow":
++        tau_s = self._sample_flow_time(B, self.flow_alpha_state, device)
++        state_noise = torch.randn_like(state_target)
++        noisy_states = torch.lerp(state_noise, state_target, tau_s[:, None, None].to(state_target.dtype))
++    else:
++        tau_s = state_noise = noisy_states = None
++    if clean_actions is None:
++        clean_actions = action_target[:, :self.n_clean_actions]
++    action_pred, state_pred = self.forward_mot(z_history, history_pad, clean_actions, noisy_actions, noisy_states,
++                                               tau_a, tau_s, z_goal, h_norm, goal_keep)
++    if self.action_head == "mse":
++        loss_action = self._masked_mse(action_pred, action_target, action_valid)
++    else:
++        loss_action = self._masked_mse(action_pred, action_target - action_noise, action_valid)
++    if self.num_states_pred == 0:
++        return loss_action, loss_action.new_zeros(())
++    if self.state_head == "mse":
++        return loss_action, self._masked_mse(state_pred, state_target, state_valid)
++    return loss_action, self._masked_mse(state_pred, state_target - state_noise, state_valid)
+ 
+@@ -162,5 +233,5 @@
+     (history_frames, history_pad, action_target, action_valid, state_frames,
+-     state_valid, goal_frames, h_norm) = (x.to(device, non_blocking=True) for x in batch)
+-
++     state_valid, goal_frames, h_norm, clean_actions) = (x.to(device, non_blocking=True) for x in batch)
+     action_target = action_target.float()
++    clean_actions = clean_actions.float()
+     B, n_history = history_frames.shape[:2]
+@@ -198,4 +269,5 @@
+ 
+-    loss_action, loss_state = model.loss(z_history, history_pad, action_target, action_valid, state_target,
+-                                         state_valid, z_goal=z_goal, h_norm=h_norm, goal_keep=goal_keep)
++    loss_action, loss_state = loss_dual(model, z_history, history_pad, action_target, action_valid, state_target,
++                                        state_valid, z_goal=z_goal, h_norm=h_norm, goal_keep=goal_keep,
++                                        clean_actions=clean_actions)
+     loss = train_cfg.w_act * loss_action + train_cfg.w_dyn * loss_state
+@@ -247,3 +319,4 @@
+     frames = load_frames(cfg.dataset_path, list(data_cfg.views), data_cfg.source, data_cfg.decomp_dir, data_cfg.load_in_ram)
+-    actions, (action_mean, action_std) = read_actions(cfg.dataset_path)
++    actions, dyn_actions, (action_mean, action_std) = read_actions_dual(os.environ["LEWAM_DYN"],
++                                                                        os.environ["LEWAM_LABEL"])
+     frame_starts, ep_starts, frames_to_terminal = get_start_indices(cfg.dataset_path, data_cfg.frameskip, data_cfg.terminal_state)
+@@ -262,6 +335,7 @@
+         make_loader(
+-            TrajectoryDataset(
++            DualTrajectoryDataset(
+                 frames, actions, frame_starts, ep_starts, frames_to_terminal, starts,
+                 model_cfg.history_len, model_cfg.history_stride, model_cfg.num_actions_pred,
+-                model_cfg.num_states_pred, data_cfg.frameskip, model_cfg.goal_type, model_cfg.H_max
++                model_cfg.num_states_pred, data_cfg.frameskip, model_cfg.goal_type, model_cfg.H_max,
++                dyn_actions=dyn_actions, n_clean=model_cfg.num_states_pred * data_cfg.frameskip
+             ),

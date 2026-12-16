@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    "push",
+    "drawer",
+    "window",
+    "pick-place",
+    "bin-pick"
+  ],
+  "proposal": "excitation",
+  "arms": {
+    "ou-mix": {
+      "dataset": "ou-mix",
+      "idm_weight": 0
+    },
+    "ou-mix-idm": {
+      "dataset": "ou-mix",
+      "idm_weight": 30
+    },
+    "excitation": {
+      "dataset": "excitation",
+      "idm_weight": 0
+    },
+    "excitation-idm": {
+      "dataset": "excitation",
+      "idm_weight": 30
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "tasks": [
+    "push",
+    "window"
+  ],
+  "inputs": {
+    "expert": {
+      "directory": "two-frame"
+    },
+    "expert-idm": {
+      "directory": "two-frame"
+    },
+    "excitation": {
+      "directory": "two-frame"
+    },
+    "excitation-idm": {
+      "directory": "two-frame"
+    },
+    "expert-idm-three-step": {
+      "directory": "three-step",
+      "arm": "expert-idm"
+    },
+    "excitation-idm-three-step": {
+      "directory": "three-step",
+      "arm": "excitation-idm"
+    }
+  },
+  "metrics": {
+    "expert-three-step": {
+      "expert-idm-three-step": 1
+    },
+    "joint-three-step": {
+      "excitation-idm-three-step": 1
+    },
+    "interaction-three-step": {
+      "excitation-idm-three-step": 1,
+      "expert-idm-three-step": -1,
+      "expert": 1,
+      "excitation": -1
+    },
+    "interaction-two-frame": {
+      "expert": 1,
+      "expert-idm": -1,
+      "excitation": -1,
+      "excitation-idm": 1
+    },
+    "change-in-interaction": {
+      "excitation-idm-three-step": 1,
+      "expert-idm-three-step": -1,
+      "excitation-idm": -1,
+      "expert-idm": 1
+    }
+  },
+  "splits": [
+    "base",
+    "shifted"
+  ],
+  "draw_order": "joint"
+}

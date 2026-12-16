@@ -1,0 +1,14 @@
+{
+  "tasks": ["push", "drawer"],
+  "inputs": {
+    "expert": {},
+    "excitation": {}
+  },
+  "metrics": {
+    "expert": {"expert": 1},
+    "excitation": {"excitation": 1},
+    "excitation-over-expert": {"expert": -1, "excitation": 1}
+  },
+  "splits": ["base", "shifted"],
+  "draw_order": "pooled-shift-interleaved"
+}

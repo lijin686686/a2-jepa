@@ -1,0 +1,54 @@
+{
+  "tasks": [
+    "push",
+    "drawer"
+  ],
+  "task_seeds": {
+    "push": [3073, 3074, 3076],
+    "drawer": [3073, 3074, 3075]
+  },
+  "inputs": {
+    "expert": {
+      "directory": "reference"
+    },
+    "dart": {},
+    "dart-idm": {},
+    "excitation": {},
+    "excitation-idm": {}
+  },
+  "metrics": {
+    "expert": {
+      "expert": 1
+    },
+    "dart": {
+      "dart": 1
+    },
+    "dart-idm": {
+      "dart-idm": 1
+    },
+    "excitation": {
+      "excitation": 1
+    },
+    "excitation-idm": {
+      "excitation-idm": 1
+    },
+    "interaction": {
+      "dart": 1,
+      "dart-idm": -1,
+      "excitation": -1,
+      "excitation-idm": 1
+    },
+    "idm-on-dart": {
+      "dart": -1,
+      "dart-idm": 1
+    },
+    "idm-on-excitation": {
+      "excitation": -1,
+      "excitation-idm": 1
+    },
+    "executed-action-gain-with-idm": {
+      "excitation-idm": 1,
+      "dart-idm": -1
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "tasks": [
+    "window",
+    "door-lock"
+  ],
+  "inputs": {
+    "excitation": {},
+    "excitation-idm": {},
+    "excitation-no-sigreg": {},
+    "excitation-idm-no-sigreg": {},
+    "expert-idm-no-sigreg": {}
+  },
+  "metrics": {
+    "remove-sigreg": {
+      "excitation-no-sigreg": 1,
+      "excitation": -1
+    },
+    "idm-no-sigreg": {
+      "excitation-idm-no-sigreg": 1,
+      "excitation-no-sigreg": -1
+    },
+    "idm-with-sigreg": {
+      "excitation-idm": 1,
+      "excitation": -1
+    },
+    "idm-gain-difference": {
+      "excitation-idm-no-sigreg": 1,
+      "excitation-no-sigreg": -1,
+      "excitation-idm": -1,
+      "excitation": 1
+    },
+    "excitation-no-sigreg-idm": {
+      "excitation-idm-no-sigreg": 1,
+      "expert-idm-no-sigreg": -1
+    }
+  },
+  "splits": [
+    "shifted"
+  ]
+}

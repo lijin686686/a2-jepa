@@ -1,0 +1,23 @@
+{
+  "tasks": [
+    "push",
+    "drawer",
+    "window"
+  ],
+  "proposal": "excitation",
+  "arms": {
+    "expert": {
+      "dataset": "expert",
+      "idm_weight": 0
+    },
+    "double-expert": {
+      "dataset": "double-expert",
+      "idm_weight": 0,
+      "updates_per_epoch": 1708
+    },
+    "excitation": {
+      "dataset": "excitation",
+      "idm_weight": 0
+    }
+  }
+}

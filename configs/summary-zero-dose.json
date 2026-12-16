@@ -1,0 +1,13 @@
+{
+  "tasks": ["push", "plate-slide", "window"],
+  "seeds": [3072, 3073, 3074, 3075, 3076],
+  "inputs": {
+    "expert": {},
+    "expert-idm": {}
+  },
+  "metrics": {
+    "excitation": {"expert": 1},
+    "joint": {"expert-idm": 1}
+  },
+  "splits": ["shifted"]
+}

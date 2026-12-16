@@ -1,0 +1,27 @@
+{
+  "tasks": [
+    "push",
+    "drawer"
+  ],
+  "proposal": "excitation",
+  "arms": {
+    "expert": {
+      "dataset": "expert",
+      "idm_weight": 0,
+      "episode_prefix": 1500,
+      "updates_per_epoch": 1708
+    },
+    "excitation": {
+      "dataset": "excitation",
+      "idm_weight": 0,
+      "episode_prefix": 1500,
+      "updates_per_epoch": 1708
+    },
+    "excitation-idm": {
+      "dataset": "excitation",
+      "idm_weight": 30,
+      "episode_prefix": 1500,
+      "updates_per_epoch": 1708
+    }
+  }
+}

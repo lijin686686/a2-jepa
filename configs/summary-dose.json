@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    "push",
+    "plate-slide",
+    "window"
+  ],
+  "inputs": {
+    "excitation": {},
+    "excitation-idm": {}
+  },
+  "metrics": {
+    "excitation": {
+      "excitation": 1
+    },
+    "joint": {
+      "excitation-idm": 1
+    },
+    "idm-gain": {
+      "excitation-idm": 1,
+      "excitation": -1
+    }
+  },
+  "splits": [
+    "shifted"
+  ],
+  "task_bootstrap": {
+    "push": {
+      "draw_order": "python-choices",
+      "bootstrap_seed": 0
+    }
+  }
+}

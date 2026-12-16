@@ -1,0 +1,52 @@
+{
+  "pick-place": {
+    "lookat": [
+      0.0,
+      0.7,
+      0.1
+    ],
+    "distance": 1.1,
+    "azimuth": 180.0,
+    "elevation": -35.0
+  },
+  "window": {
+    "lookat": [
+      0.0,
+      0.7,
+      0.1
+    ],
+    "distance": 1.1,
+    "azimuth": 180.0,
+    "elevation": -35.0
+  },
+  "door-lock": {
+    "lookat": [
+      0.0,
+      0.7,
+      0.1
+    ],
+    "distance": 1.1,
+    "azimuth": 180.0,
+    "elevation": -35.0
+  },
+  "plate-slide": {
+    "lookat": [
+      0.0,
+      0.7,
+      0.1
+    ],
+    "distance": 1.1,
+    "azimuth": 180.0,
+    "elevation": -35.0
+  },
+  "bin-pick": {
+    "lookat": [
+      0.0,
+      0.7,
+      0.1
+    ],
+    "distance": 1.1,
+    "azimuth": 0.0,
+    "elevation": -35.0
+  }
+}

@@ -1,0 +1,11 @@
+--- a/pldm/models/encoders/impala.py
++++ b/pldm/models/encoders/impala.py
+@@ -110,7 +110,7 @@
+         )
+ 
+         self.dropout = nn.Dropout(p=dropout_rate) if dropout_rate else nn.Identity()
+-        self.mlp = nn.Linear(2592, 512)
++        self.mlp = nn.Linear(2048, 512)
+ 
+         if final_ln:
+             self.final_ln = nn.LayerNorm(512)

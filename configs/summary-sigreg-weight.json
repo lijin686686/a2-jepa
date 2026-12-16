@@ -1,0 +1,33 @@
+{
+  "tasks": [
+    "window",
+    "door-lock"
+  ],
+  "inputs": {
+    "excitation-0.03": {},
+    "excitation-0.09": {},
+    "excitation-0.27": {}
+  },
+  "metrics": {
+    "weight-0.03": {
+      "excitation-0.03": 1
+    },
+    "weight-0.09": {
+      "excitation-0.09": 1
+    },
+    "weight-0.27": {
+      "excitation-0.27": 1
+    },
+    "minus-default-0.03": {
+      "excitation-0.03": 1,
+      "excitation-0.09": -1
+    },
+    "minus-default-0.27": {
+      "excitation-0.27": 1,
+      "excitation-0.09": -1
+    }
+  },
+  "splits": [
+    "shifted"
+  ]
+}

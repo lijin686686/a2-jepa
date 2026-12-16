@@ -1,0 +1,70 @@
+Action Dynamics in JEPA World Models
+Copyright 2026 Jin Li, Yijun Shen, Mingxi Huang, Boyao Yang, Jingheng Ma, Zhiwei Yu, Sen Cui and Changshui Zhang
+
+LeWorldModel
+https://github.com/lucas-maes/le-wm
+Revision 8edfeb336732b5f3ce7b8b210d0ba370a09e2cac, MIT.
+The two upstream model files are included under src/action_dynamics/lewm.
+The original copyright and license appear in that directory.
+
+stable-worldmodel
+https://github.com/galilai-group/stable-worldmodel
+Release 0.1.1, MIT. The shared physical proposal adapts the CEM loop
+from this release. Its copyright and license are included below.
+
+Meta-World
+https://github.com/Farama-Foundation/Metaworld
+Release 3.0.0, MIT. Used as an installed dependency.
+
+Sensorimotor World Models (SMWM)
+https://arxiv.org/abs/2606.20104
+The inverse dynamics head follows the adjacent-embedding action-prediction
+formulation in SMWM. It is implemented here as a small PyTorch module.
+
+External baselines and method references
+PLDM: https://github.com/vladisai/PLDM
+Revision 1bd7e564ecd961205bc18b23067b19e9ca24ac90, MIT.
+DreamerV3 PyTorch implementation: https://github.com/NM512/dreamerv3-torch
+Revision 6ef8646d807cd10ce0c88e10a7e943211e7fc44c, MIT.
+LeWAM: https://github.com/MinghaoFu/lewam
+Revision ff59c754bd78f108342aad082b9231696abd5eda, MIT.
+The executed-action patch retains the upstream notices in baselines/lewam.LICENSE.
+INTACT: https://github.com/zju3dv/INTACT-JEPA
+Revision f0907464299f29a19844fdcae835f8a47749e5d9, MIT.
+DINO-WM: https://github.com/gaoyuezhou/dino_wm
+MIT. Method reference.
+DINOv2-small: https://huggingface.co/facebook/dinov2-small
+Revision 150c8e7bb7cef2d30ec31b13a517af14840ee3f7, Apache 2.0.
+AnyGoal: https://github.com/galilai-group/AnyGoal
+Revision 71cf51e9a20684bce1bae2e7c1501b894445bfa8, Apache 2.0.
+The DINO-WM workflow uses its PreJEPA trainer. The simulator-state baseline
+uses its action-conditioned predictor through an import.
+Skill-JEPA: https://github.com/tcouso/Skill-JEPA
+Method reference. A public source license was not located.
+The package includes adapters for PLDM, DreamerV3, INTACT, LeWAM and DINO-WM.
+Obtain their dependencies at the revisions listed above and follow the
+setup in baselines/.
+
+stable-worldmodel license
+
+MIT License
+
+Copyright (c) 2026 GalilAI-group
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

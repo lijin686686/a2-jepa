@@ -1,0 +1,8 @@
+{
+  "arms": ["expert", "expert-idm", "excitation", "excitation-idm"],
+  "episodes": 3000,
+  "collection_seed": 1000000,
+  "test_episodes": 400,
+  "pairs": 300,
+  "epochs": 20
+}

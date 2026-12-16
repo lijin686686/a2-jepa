@@ -1,0 +1,38 @@
+{
+  "tasks": [
+    "push",
+    "drawer",
+    "pick-place",
+    "plate-slide",
+    "bin-pick",
+    "window",
+    "door-lock"
+  ],
+  "proposal": "excitation",
+  "arms": {
+    "expert": {
+      "dataset": "expert",
+      "idm_weight": 0,
+      "checkpoint": "checkpoints/{task}/{seed}/{arm}"
+    },
+    "expert-idm": {
+      "dataset": "expert",
+      "idm_weight": 30,
+      "checkpoint": "checkpoints/{task}/{seed}/{arm}"
+    },
+    "excitation": {
+      "dataset": "excitation",
+      "idm_weight": 0,
+      "checkpoint": "checkpoints/{task}/{seed}/{arm}"
+    },
+    "excitation-idm": {
+      "dataset": "excitation",
+      "idm_weight": 30,
+      "checkpoint": "checkpoints/{task}/{seed}/{arm}"
+    }
+  },
+  "replan": [
+    10,
+    5
+  ]
+}

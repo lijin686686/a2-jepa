@@ -1,0 +1,33 @@
+{
+  "tasks": [
+    "window"
+  ],
+  "splits": [
+    "shifted",
+    "base"
+  ],
+  "inputs": {
+    "excitation": {},
+    "excitation-idm": {},
+    "pixel-reconstruction": {},
+    "centered-sigreg": {},
+    "film": {}
+  },
+  "metrics": {
+    "excitation": {
+      "excitation": 1
+    },
+    "excitation-idm": {
+      "excitation-idm": 1
+    },
+    "pixel-reconstruction": {
+      "pixel-reconstruction": 1
+    },
+    "centered-sigreg": {
+      "centered-sigreg": 1
+    },
+    "film": {
+      "film": 1
+    }
+  }
+}

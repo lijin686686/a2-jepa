@@ -1,0 +1,33 @@
+{
+  "tasks": [
+    "push",
+    "drawer",
+    "window"
+  ],
+  "inputs": {
+    "shuffled": {},
+    "shuffled-idm": {},
+    "excitation": {},
+    "excitation-idm": {}
+  },
+  "metrics": {
+    "shuffled": {
+      "shuffled": 1
+    },
+    "shuffled-idm": {
+      "shuffled-idm": 1
+    },
+    "excitation": {
+      "excitation": 1
+    },
+    "excitation-idm": {
+      "excitation-idm": 1
+    },
+    "interaction": {
+      "shuffled": 1,
+      "shuffled-idm": -1,
+      "excitation": -1,
+      "excitation-idm": 1
+    }
+  }
+}

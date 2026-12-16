@@ -1,0 +1,74 @@
+{
+  "tasks": [
+    "push",
+    "drawer",
+    "pick-place",
+    "plate-slide",
+    "bin-pick",
+    "window",
+    "door-lock"
+  ],
+  "inputs": {
+    "expert": {},
+    "expert-idm": {},
+    "excitation": {},
+    "excitation-idm": {}
+  },
+  "metrics": {
+    "expert": {
+      "expert": 1
+    },
+    "expert-idm": {
+      "expert-idm": 1
+    },
+    "excitation": {
+      "excitation": 1
+    },
+    "excitation-idm": {
+      "excitation-idm": 1
+    },
+    "interaction": {
+      "expert": 1,
+      "expert-idm": -1,
+      "excitation": -1,
+      "excitation-idm": 1
+    }
+  },
+  "splits": [
+    "shifted"
+  ],
+  "equal_task_mean": true,
+  "task_seeds": {
+    "pick-place": [
+      3072,
+      3073,
+      3074,
+      3075,
+      3076
+    ],
+    "plate-slide": [
+      3072,
+      3073,
+      3074,
+      3075,
+      3076
+    ],
+    "door-lock": [
+      3072,
+      3073,
+      3074,
+      3075,
+      3076
+    ],
+    "bin-pick": [
+      3074,
+      3075,
+      3076
+    ]
+  },
+  "draw_order": "continuous",
+  "schedule_directories": {
+    "every-block": "every-block",
+    "long-horizon": "long-horizon"
+  }
+}

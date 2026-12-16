@@ -1,0 +1,29 @@
+{
+  "tasks": [
+    "push",
+    "drawer"
+  ],
+  "proposal": "excitation",
+  "arms": {
+    "fixed-start-expert": {
+      "dataset": "fixed-start-expert",
+      "idm_weight": 0,
+      "workers": 6
+    },
+    "fixed-start-expert-idm": {
+      "dataset": "fixed-start-expert",
+      "idm_weight": 30,
+      "workers": 6
+    },
+    "fixed-start-excitation": {
+      "dataset": "fixed-start-excitation",
+      "idm_weight": 0,
+      "workers": 6
+    },
+    "fixed-start-excitation-idm": {
+      "dataset": "fixed-start-excitation",
+      "idm_weight": 30,
+      "workers": 6
+    }
+  }
+}

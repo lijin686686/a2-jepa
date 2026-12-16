@@ -1,0 +1,57 @@
+{
+  "tasks": [
+    "push",
+    "window",
+    "door-lock"
+  ],
+  "inputs": {
+    "frozen-excitation": {
+      "directory": "frozen",
+      "arm": "excitation"
+    },
+    "frozen-joint": {
+      "directory": "frozen",
+      "arm": "excitation-idm"
+    },
+    "excitation": {
+      "directory": "joint"
+    },
+    "excitation-idm": {
+      "directory": "joint"
+    }
+  },
+  "metrics": {
+    "frozen-excitation": {
+      "frozen-excitation": 1
+    },
+    "frozen-joint": {
+      "frozen-joint": 1
+    },
+    "frozen-gain": {
+      "frozen-joint": 1,
+      "frozen-excitation": -1
+    },
+    "joint-gain": {
+      "excitation-idm": 1,
+      "excitation": -1
+    },
+    "transfer": {
+      "divide": [
+        {
+          "frozen-joint": 1,
+          "frozen-excitation": -1
+        },
+        {
+          "excitation-idm": 1,
+          "excitation": -1
+        }
+      ]
+    }
+  },
+  "bootstrap_seed": 261202,
+  "splits": [
+    "base",
+    "shifted"
+  ],
+  "draw_order": "continuous"
+}

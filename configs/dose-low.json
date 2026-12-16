@@ -1,0 +1,26 @@
+{
+  "tasks": [
+    "push",
+    "plate-slide",
+    "window"
+  ],
+  "proposal": "excitation",
+  "arms": {
+    "expert": {
+      "dataset": "expert",
+      "idm_weight": 0
+    },
+    "expert-idm": {
+      "dataset": "expert",
+      "idm_weight": 30
+    },
+    "excitation": {
+      "dataset": "excitation-low",
+      "idm_weight": 0
+    },
+    "excitation-idm": {
+      "dataset": "excitation-low",
+      "idm_weight": 30
+    }
+  }
+}

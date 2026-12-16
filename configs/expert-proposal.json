@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    "push",
+    "drawer",
+    "pick-place",
+    "plate-slide",
+    "bin-pick",
+    "window",
+    "door-lock"
+  ],
+  "proposal": "expert",
+  "arms": {
+    "expert": {
+      "dataset": "expert",
+      "idm_weight": 0,
+      "checkpoint": "checkpoints/{task}/{seed}/{arm}"
+    },
+    "expert-idm": {
+      "dataset": "expert",
+      "idm_weight": 30,
+      "checkpoint": "checkpoints/{task}/{seed}/{arm}"
+    }
+  }
+}

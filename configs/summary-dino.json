@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    "push",
+    "drawer"
+  ],
+  "pairs": {
+    "base": 50,
+    "effector-only": 100,
+    "object-reverse": 100
+  },
+  "inputs": {
+    "expert": {},
+    "excitation": {}
+  },
+  "metrics": {
+    "expert": {
+      "expert": 1
+    },
+    "excitation": {
+      "excitation": 1
+    },
+    "excitation-gain": {
+      "excitation": 1,
+      "expert": -1
+    }
+  },
+  "splits": [
+    "shifted"
+  ],
+  "draw_order": "pooled-shift-interleaved",
+  "bootstrap_seed": 20261130
+}

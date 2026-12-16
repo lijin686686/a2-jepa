@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    "window",
+    "door-lock"
+  ],
+  "proposal": "excitation",
+  "arms": {
+    "excitation": {
+      "dataset": "excitation",
+      "idm_weight": 0
+    },
+    "excitation-idm": {
+      "dataset": "excitation",
+      "idm_weight": 30
+    },
+    "expert-idm-no-sigreg": {
+      "dataset": "expert",
+      "idm_weight": 30,
+      "sigreg_weight": 0
+    },
+    "excitation-no-sigreg": {
+      "dataset": "excitation",
+      "idm_weight": 0,
+      "sigreg_weight": 0
+    },
+    "excitation-idm-no-sigreg": {
+      "dataset": "excitation",
+      "idm_weight": 30,
+      "sigreg_weight": 0
+    }
+  }
+}

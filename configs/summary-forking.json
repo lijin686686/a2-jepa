@@ -1,0 +1,14 @@
+{
+  "tasks": ["push", "drawer"],
+  "inputs": {
+    "forking": {},
+    "excitation": {}
+  },
+  "metrics": {
+    "forking-over-excitation": {"forking": 1, "excitation": -1}
+  },
+  "draw_order": "ordered-pooled",
+  "bootstrap_seed": 7075,
+  "equal_task_mean": true,
+  "splits": ["base", "shifted"]
+}

@@ -1,0 +1,26 @@
+{
+  "tasks": [
+    "push",
+    "drawer",
+    "window"
+  ],
+  "proposal": "excitation",
+  "arms": {
+    "shuffled": {
+      "dataset": "shuffled",
+      "idm_weight": 0
+    },
+    "shuffled-idm": {
+      "dataset": "shuffled",
+      "idm_weight": 30
+    },
+    "excitation": {
+      "dataset": "excitation",
+      "idm_weight": 0
+    },
+    "excitation-idm": {
+      "dataset": "excitation",
+      "idm_weight": 30
+    }
+  }
+}

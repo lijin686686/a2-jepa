@@ -1,0 +1,16 @@
+{
+  "tasks": ["push", "drawer"],
+  "bootstrap_seed": 261210,
+  "inputs": {
+    "expert": {},
+    "excitation": {},
+    "excitation-idm": {}
+  },
+  "metrics": {
+    "expert": {"expert": 1},
+    "excitation": {"excitation": 1},
+    "joint": {"excitation-idm": 1},
+    "excitation-over-expert": {"excitation": 1, "expert": -1},
+    "joint-over-expert": {"excitation-idm": 1, "expert": -1}
+  }
+}

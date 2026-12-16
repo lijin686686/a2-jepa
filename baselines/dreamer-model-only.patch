@@ -1,0 +1,14 @@
+--- a/tools.py
++++ b/tools.py
+@@ -14,7 +14,10 @@
+ from torch import nn
+ from torch.nn import functional as F
+ from torch import distributions as torchd
+-from torch.utils.tensorboard import SummaryWriter
++try:
++    from torch.utils.tensorboard import SummaryWriter
++except ImportError:  # TensorBoard is optional for model-only training.
++    SummaryWriter = None
+ 
+ 
+ to_np = lambda x: x.detach().cpu().numpy()

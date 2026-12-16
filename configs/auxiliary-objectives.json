@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    "window"
+  ],
+  "proposal": "excitation",
+  "arms": {
+    "excitation": {
+      "dataset": "excitation",
+      "idm_weight": 0
+    },
+    "excitation-idm": {
+      "dataset": "excitation",
+      "idm_weight": 30
+    },
+    "pixel-reconstruction": {
+      "dataset": "excitation",
+      "idm_weight": 0,
+      "auxiliary": "pixel-reconstruction"
+    },
+    "centered-sigreg": {
+      "dataset": "excitation",
+      "idm_weight": 0,
+      "auxiliary": "centered-sigreg"
+    },
+    "film": {
+      "dataset": "excitation",
+      "idm_weight": 0,
+      "auxiliary": "film"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "tasks": [
+    "push",
+    "drawer",
+    "pick-place",
+    "plate-slide",
+    "bin-pick",
+    "window",
+    "door-lock"
+  ],
+  "inputs": {
+    "expert": {
+      "directory": "common"
+    },
+    "expert-idm": {
+      "directory": "common"
+    },
+    "excitation": {
+      "directory": "common"
+    },
+    "excitation-idm": {
+      "directory": "common"
+    },
+    "expert-proposal": {
+      "directory": "expert",
+      "arm": "expert"
+    },
+    "expert-idm-proposal": {
+      "directory": "expert",
+      "arm": "expert-idm"
+    }
+  },
+  "metrics": {
+    "expert-proposal": {
+      "expert-proposal": 1
+    },
+    "expert-change": {
+      "expert-proposal": 1,
+      "expert": -1
+    },
+    "expert-idm-change": {
+      "expert-idm-proposal": 1,
+      "expert-idm": -1
+    },
+    "interaction": {
+      "excitation-idm": 1,
+      "excitation": -1,
+      "expert-idm-proposal": -1,
+      "expert-proposal": 1
+    }
+  },
+  "seeds": [
+    3072,
+    3073,
+    3074,
+    3075,
+    3076
+  ],
+  "task_seeds": {
+    "bin-pick": [
+      3074,
+      3075,
+      3076
+    ]
+  },
+  "splits": [
+    "base",
+    "shifted"
+  ],
+  "draw_order": "continuous"
+}

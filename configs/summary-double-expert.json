@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    "push",
+    "drawer",
+    "window"
+  ],
+  "inputs": {
+    "expert": {},
+    "double-expert": {},
+    "excitation": {}
+  },
+  "metrics": {
+    "double-minus-expert": {
+      "double-expert": 1,
+      "expert": -1
+    },
+    "excitation-minus-expert": {
+      "excitation": 1,
+      "expert": -1
+    },
+    "excitation-minus-double": {
+      "excitation": 1,
+      "double-expert": -1
+    }
+  },
+  "splits": [
+    "base",
+    "shifted"
+  ],
+  "bootstrap_seed": 261204,
+  "draw_order": "continuous"
+}

@@ -1,0 +1,25 @@
+{
+  "tasks": [
+    "push",
+    "drawer"
+  ],
+  "proposal": "expert",
+  "arms": {
+    "dart": {
+      "dataset": "dart",
+      "idm_weight": 0
+    },
+    "dart-idm": {
+      "dataset": "dart",
+      "idm_weight": 30
+    },
+    "excitation": {
+      "dataset": "excitation",
+      "idm_weight": 0
+    },
+    "excitation-idm": {
+      "dataset": "excitation",
+      "idm_weight": 30
+    }
+  }
+}

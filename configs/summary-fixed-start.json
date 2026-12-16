@@ -1,0 +1,33 @@
+{
+  "tasks": [
+    "push",
+    "drawer"
+  ],
+  "inputs": {
+    "fixed-start-expert": {},
+    "fixed-start-expert-idm": {},
+    "fixed-start-excitation": {},
+    "fixed-start-excitation-idm": {}
+  },
+  "metrics": {
+    "fixed-start-expert": {
+      "fixed-start-expert": 1
+    },
+    "fixed-start-expert-idm": {
+      "fixed-start-expert-idm": 1
+    },
+    "fixed-start-excitation": {
+      "fixed-start-excitation": 1
+    },
+    "fixed-start-excitation-idm": {
+      "fixed-start-excitation-idm": 1
+    },
+    "interaction": {
+      "fixed-start-expert": 1,
+      "fixed-start-expert-idm": -1,
+      "fixed-start-excitation": -1,
+      "fixed-start-excitation-idm": 1
+    }
+  },
+  "bootstrap_seed": 261202
+}
