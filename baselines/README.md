@@ -51,7 +51,7 @@ Set the variables to the upstream source path, a run workspace, the training HDF
 
 ## DINO-WM
 
-Use the [AnyGoal source at the pinned revision](https://github.com/galilai-group/AnyGoal/tree/71cf51e9a20684bce1bae2e7c1501b894445bfa8). Supply the [DINOv2-small checkpoint and configurations](https://huggingface.co/facebook/dinov2-small/tree/150c8e7bb7cef2d30ec31b13a517af14840ee3f7). Set `UPSTREAM`, `WORK`, `BACKBONE` and `DATASET` to absolute paths. Repeat the commands on both data sources and each seed. Set `SCALER` to the model's training action scaler and `PROPOSAL` to the shared excitation scaler.
+Use the [AnyGoal source at the pinned revision](https://github.com/galilai-group/AnyGoal/tree/71cf51e9a20684bce1bae2e7c1501b894445bfa8). Supply the [DINOv2-small checkpoint and configurations](https://huggingface.co/facebook/dinov2-small/tree/150c8e7bb7cef2d30ec31b13a517af14840ee3f7). Set `UPSTREAM`, `WORK`, `BACKBONE` and `DATASET` to absolute paths, and set `ARM` and `SEED`. Repeat the commands on both data sources and each seed (3072, 3073 and 3074 in `configs/summary-dino.json`), with a separate `WORK` directory for each seed so checkpoints are not reused. Set `SCALER` to the model's training action scaler and `PROPOSAL` to the shared excitation scaler.
 
 ```bash
 export PYTHONPATH="$UPSTREAM${PYTHONPATH:+:$PYTHONPATH}"
@@ -82,4 +82,4 @@ For the expert arm, train on `EXPERT_FEATURES` using the expert action scaler. U
 
 ## Skill-JEPA
 
-The implementation settings are in the paper's appendix. Upstream source information is in `NOTICE`.
+We train a post-hoc, state-conditioned action-chunk VAE on each arm's dataset over frozen LeWM embeddings: two-layer MLP encoder and decoder, hidden size 512, LayerNorm and GELU, latent skill dimension 10 on Push and 8 on Drawer, KL weight 0.01, AdamW with learning rate 3e-4, batch size 1024, up to 30 epochs. CEM searches five-skill plans sampled from N(0, I) (300 samples, 30 iterations, top 30), decoded and rolled out through the frozen LeWM predictor. Upstream source information is in `NOTICE`.

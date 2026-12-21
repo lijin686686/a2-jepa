@@ -1,22 +1,22 @@
-# From Continuation to Consequences
+# A²-JEPA
 
-**Learning Action Dynamics in JEPA World Models**
+**From Continuation to Consequences, Learning Action Dynamics in JEPA World Models**
 
-Jin Li<sup>1,\*</sup>, Yijun Shen<sup>4,\*</sup>, Mingxi Huang<sup>1</sup>, Boyao Yang<sup>1</sup>, Jingheng Ma<sup>5</sup>, Zhiwei Yu<sup>4,†</sup>, Sen Cui<sup>1,2,3,†,‡</sup>, Changshui Zhang<sup>1,2,3,†</sup>
+Jin Li<sup>1,\*</sup>, Yijun Shen<sup>4,\*</sup>, Mingxi Huang<sup>1</sup>, Boyao Yang<sup>1</sup>, Jingheng Ma<sup>5</sup>, Zhiwei Yu<sup>4,†</sup>, Sen Cui<sup>1,2,3,5,†,‡</sup>, Changshui Zhang<sup>1,2,3,†</sup>
 
 <sup>1</sup>Department of Automation, Tsinghua University, <sup>2</sup>Beijing National Research Center for Information Science and Technology, Tsinghua University, <sup>3</sup>Institute for Artificial Intelligence, Tsinghua University, <sup>4</sup>Beijing Academy of Artificial Intelligence, <sup>5</sup>Tensorwell
 
 <sup>\*</sup>Equal contribution. <sup>†</sup>Corresponding authors. <sup>‡</sup>Project leader.
 
 <p>
-  <a href="https://jinnnn.dev/continuation-to-consequences/">Project page</a> ·
-  <a href="https://huggingface.co/lj24/continuation-to-consequences">Model weights</a> ·
-  Paper (coming soon)
+  <a href="https://jinnnn.dev/a2-jepa/">Project page</a> ·
+  <a href="https://huggingface.co/lj24/a2-jepa">Model weights</a> ·
+  <a href="https://arxiv.org/abs/2612.28528">Paper (arXiv 2612.28528)</a>
 </p>
 
 ![Action excitation helps world models learn consequences and makes inverse dynamics effective.](assets/teaser.png)
 
-JEPA world models are often trained on expert demonstrations, where the action is almost determined by the state. They learn how a demonstration continues, not what different actions would cause, and often fail when the goal changes. We add two things to LeWM and leave its model and planner unchanged at test time:
+JEPA world models are often trained on expert demonstrations, where the action is almost determined by the state. They learn how a demonstration continues, not what different actions would cause, and often fail when the goal changes. A²-JEPA adds two things to LeWM and leaves its model and planner unchanged at test time:
 
 - **Action excitation** adds noise to the expert's commands during data collection and records the actions that are actually executed.
 - **Inverse dynamics (IDM)** predicts the executed action from two consecutive embeddings during training, then is discarded.
@@ -38,8 +38,8 @@ Planning success (%) averaged over seven simulated Meta-World tasks and five tra
 Use Python 3.11 on Linux with an NVIDIA GPU.
 
 ```bash
-git clone https://github.com/lijin686686/continuation-to-consequences.git
-cd continuation-to-consequences
+git clone https://github.com/lijin686686/a2-jepa.git
+cd a2-jepa
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
@@ -52,7 +52,7 @@ action-dynamics --help
 We release the 140 LeWM models behind the main results table: seven tasks, four training settings and five seeds. This example downloads one model and runs 50 evaluation pairs. It needs no dataset. Set `CUDA_VISIBLE_DEVICES` and `MUJOCO_EGL_DEVICE_ID` to the physical GPU index.
 
 ```bash
-hf download lj24/continuation-to-consequences \
+hf download lj24/a2-jepa \
   --include "drawer/excitation-idm/seed_3072/*" --include "scalers/drawer/*" \
   --local-dir weights
 
@@ -65,7 +65,7 @@ action-dynamics evaluate drawer \
   drawer.jsonl --first 50
 ```
 
-Each line of `drawer.jsonl` is one rollout with its `success` flag. Remove `--first 50` to run all 300 pairs. The first scaler belongs to the model: use `expert.json` for `expert` and `expert-idm`. The second sets the planner's action proposal and is `excitation.json` for every model in the main table. Success counts can change slightly between GPUs.
+Each line of `drawer.jsonl` is one rollout with its `success` flag. Remove `--first 50` and use a new output file, such as `drawer_full.jsonl`, to run all 300 pairs. Existing output files are never overwritten. The first scaler belongs to the model: use `expert.json` for `expert` and `expert-idm`. The second sets the planner's action proposal and is `excitation.json` for every model in the main table. Success counts can change slightly between GPUs.
 
 ## Run the full pipeline on a small example
 
@@ -128,12 +128,16 @@ NVIDIA EGL is the reference rendering path. Physics and RGB can differ with the 
 ## Citation
 
 ```bibtex
-@misc{li2026continuation,
-  title  = {From Continuation to Consequences:
+@misc{li2026a2jepa,
+  title  = {{A$^2$-JEPA}: From Continuation to Consequences,
             Learning Action Dynamics in JEPA World Models},
   author = {Jin Li and Yijun Shen and Mingxi Huang and Boyao Yang and
             Jingheng Ma and Zhiwei Yu and Sen Cui and Changshui Zhang},
-  year   = {2026}
+  year   = {2026},
+  eprint = {2612.28528},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url    = {https://arxiv.org/abs/2612.28528}
 }
 ```
 

@@ -1,4 +1,4 @@
-Action Dynamics in JEPA World Models
+A²-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models
 Copyright 2026 Jin Li, Yijun Shen, Mingxi Huang, Boyao Yang, Jingheng Ma, Zhiwei Yu, Sen Cui and Changshui Zhang
 
 LeWorldModel
@@ -24,8 +24,10 @@ formulation in SMWM. It is implemented here as a small PyTorch module.
 External baselines and method references
 PLDM: https://github.com/vladisai/PLDM
 Revision 1bd7e564ecd961205bc18b23067b19e9ca24ac90, MIT.
+The patch retains the upstream notice in baselines/pldm.LICENSE.
 DreamerV3 PyTorch implementation: https://github.com/NM512/dreamerv3-torch
 Revision 6ef8646d807cd10ce0c88e10a7e943211e7fc44c, MIT.
+The patch retains the upstream notice in baselines/dreamer.LICENSE.
 LeWAM: https://github.com/MinghaoFu/lewam
 Revision ff59c754bd78f108342aad082b9231696abd5eda, MIT.
 The executed-action patch retains the upstream notices in baselines/lewam.LICENSE.
