@@ -72,8 +72,12 @@ def rows_for(panel, task, n_seeds):
                        estimate=float(points[i] @ coefficient), low=float(low), high=float(high))
 
 
-def summarize(directory, output, tasks=TASKS, seeds=TRAINING_SEEDS, count=300):
-    panels = {task: paired_bootstrap(load_panel(directory, task, seeds, ARMS, SPLITS, count))
+def summarize(directory, output, tasks=TASKS, seeds=TRAINING_SEEDS, count=300, seed=0):
+    # One generator threaded through the tasks: each task gets its own resampling indices.
+    # Training seeds are independent across tasks, so the task-mean row must not reuse
+    # the same seed and pair indices for every task.
+    rng = np.random.default_rng(seed)
+    panels = {task: paired_bootstrap(load_panel(directory, task, seeds, ARMS, SPLITS, count), rng=rng)
               for task in tasks}
     mean = tuple(np.stack([panel[i] for panel in panels.values()]).mean(axis=0) for i in range(2))
     rows = [row for task, panel in [*panels.items(), ("mean", mean)] for row in rows_for(panel, task, len(seeds))]

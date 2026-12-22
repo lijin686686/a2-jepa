@@ -11,7 +11,7 @@ from action_dynamics.collect import shuffled_actions
 from action_dynamics.idm import inverse_loss, make_head
 from action_dynamics.pairs import goal_images, select_pairs, success
 from action_dynamics.scaler import fit
-from action_dynamics.statistics import paired_bootstrap
+from action_dynamics.statistics import paired_bootstrap, summarize
 
 
 class ProtocolTests(unittest.TestCase):
@@ -67,6 +67,27 @@ class ProtocolTests(unittest.TestCase):
             np.testing.assert_array_equal(boot[i], 100 * values[selected, i, pairs].mean(axis=(1, 2)))
         np.testing.assert_array_equal(boot[3], boot[1:3].mean(axis=0))
         np.testing.assert_array_equal(points[3], points[1:3].mean(axis=0))
+
+    def test_summarize_resamples_tasks_independently(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        rng = np.random.default_rng(1)
+        outcomes = rng.random((2, 3, 4, 6)) < 0.5
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            for task in ("push", "drawer"):
+                for i, seed in enumerate((3072, 3073)):
+                    for j, split in enumerate(("base", "effector-only", "object-reverse")):
+                        for k, arm in enumerate(("expert", "expert-idm", "excitation", "excitation-idm")):
+                            path = folder / task / str(seed) / arm / f"{split}.jsonl"
+                            path.parent.mkdir(parents=True, exist_ok=True)
+                            path.write_text("".join(json.dumps(dict(k=n, ep=n, t=0, success=bool(outcomes[i, j, k, n]))) + "\n"
+                                                    for n in range(6)))
+            rows = summarize(folder, folder / "summary.csv", tasks=("push", "drawer"), seeds=(3072, 3073), count=6)
+        bounds = {task: [(row["low"], row["high"]) for row in rows if row["task"] == task] for task in ("push", "drawer")}
+        # Identical data in both tasks: shared resampling indices would give identical intervals.
+        self.assertNotEqual(bounds["push"], bounds["drawer"])
 
     def test_shuffled_replay_preserves_blocks(self):
         actions = np.arange(200 * 4).reshape(200, 4)

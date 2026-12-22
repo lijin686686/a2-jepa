@@ -65,7 +65,7 @@ action-dynamics evaluate drawer \
   drawer.jsonl --first 50
 ```
 
-Each line of `drawer.jsonl` is one rollout with its `success` flag. Remove `--first 50` and use a new output file, such as `drawer_full.jsonl`, to run all 300 pairs. Existing output files are never overwritten. The first scaler belongs to the model: use `expert.json` for `expert` and `expert-idm`. The second sets the planner's action proposal and is `excitation.json` for every model in the main table. Success counts can change slightly between GPUs.
+Each line of `drawer.jsonl` is one rollout with its `success` flag. Remove `--first 50` and use a new output file, such as `drawer_full.jsonl`, to run all 300 pairs. Existing output files are never overwritten. The first scaler belongs to the model: use `expert.json` for `expert` and `expert-idm`. The second sets the planner's action proposal and is `excitation.json` for every model in the main table. Success counts can change slightly between GPUs: planning runs on the GPU, so floating-point differences between GPU models change the search for a few pairs. Re-evaluating the released models on L40S GPUs reproduced over 99.7% of the per-pair outcomes recorded on L40S GPUs. For the one Push seed first evaluated on an A800, about 7% of pairs differed on an L40S; the flips mostly cancelled (net 4 of 3,600 pairs), but one 300-pair result moved by 11 successes.
 
 ## Run the full pipeline on a small example
 
